@@ -1,0 +1,244 @@
+body {
+    font-family: Inter, Arial, sans-serif;
+    font-size: 15px;
+    margin: 0;
+    background: #f5f7fa;
+    width: 380px;
+    min-height: 390px;
+}
+
+#app {
+    padding: 18px 20px;
+}
+
+h2 {
+    font-size: 20px;
+    margin-bottom: 14px;
+    color: #224;
+    letter-spacing: 0.5px;
+}
+
+.info-box {
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #e4e8f0;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 3%);
+    padding: 12px;
+    margin-bottom: 15px;
+}
+
+.info-box>div:not(:last-child) {
+    margin-bottom: 8px;
+}
+
+.label {
+    font-weight: bold;
+    display: inline-block;
+    width: 110px;
+    color: #444;
+}
+
+.value {
+    color: #1066cc;
+    padding-left: 6px;
+    font-family: 'Roboto Mono', monospace;
+}
+
+.small-input {
+    border: 1.1px solid #adc;
+    border-radius: 4px;
+    padding: 2.5px 7px;
+    width: 54px;
+    font-size: 15px;
+    outline: none;
+}
+
+.button {
+    padding: 7px 18px;
+    background: #1c82e6;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px #0081ff22;
+    margin-bottom: 12px;
+}
+
+.button:hover {
+    background: #1066cc;
+}
+
+#progressbar {
+    margin: 10px 0 6px 0;
+}
+
+.progress-outer {
+    width: 100%;
+    background: #e2edf9;
+    border-radius: 24px;
+    height: 12px;
+    margin-top: 4px;
+    margin-bottom: 3px;
+    box-shadow: inset 0 1px 3px #9cf3;
+}
+
+#progress-inner {
+    width: 0%;
+    background: linear-gradient(90deg, #14afe6 55%, #7fd7e8 100%);
+    height: 100%;
+    border-radius: 24px;
+    transition: .32s;
+}
+
+#progress-txt {
+    font-size: 13px;
+    color: #333;
+}
+
+#log-container {
+    margin-top: 10px;
+    max-height: 115px;
+    overflow-y: auto;
+    background: #fafcff;
+    border-radius: 5px;
+    border: 1px solid #e6e8ef;
+    padding: 4px 9px 4px 12px;
+}
+
+#log {
+    list-style-type: none;
+    padding-left: 0;
+    margin: 0;
+    font-size: 12.6px;
+    color: #263;
+}
+
+#log li {
+    margin: 0 0 2px 0;
+    padding: 0;
+    word-break: break-all;
+}
+
+/* ── Tabs ── */
+.tab-bar {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 14px;
+  border-bottom: 2px solid #e4e8f0;
+  padding-bottom: 0;
+}
+.tab-btn {
+  padding: 6px 18px;
+  border: none;
+  background: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: #888;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+}
+.tab-btn.active {
+  color: #1c82e6;
+  border-bottom: 2px solid #1c82e6;
+}
+
+/* ── Video tab ── */
+.session-status {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: #f0f2f5;
+  margin-bottom: 10px;
+  color: #444;
+}
+.session-status.ok   { background: #e6f4ea; color: #188038; }
+.session-status.error { background: #fce8e6; color: #d93025; }
+
+.dropzone {
+  border: 2px dashed #adc;
+  border-radius: 6px;
+  padding: 18px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 13px;
+  color: #555;
+  background: #fafcff;
+  margin-bottom: 10px;
+}
+.dropzone.drag-over { border-color: #1c82e6; background: #e8f0fe; }
+
+.file-item {
+  background: #fff;
+  border: 1px solid #e4e8f0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+.file-name {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 320px;
+}
+.progress-bar {
+  height: 6px;
+  background: #e2edf9;
+  border-radius: 3px;
+  margin: 5px 0;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #14afe6 55%, #7fd7e8 100%);
+  border-radius: 3px;
+  width: 0%;
+  transition: width .3s;
+}
+.status { font-size: 11px; color: #888; }
+.status.done  { color: #188038; }
+.status.error { color: #d93025; }
+
+.video-id-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+.video-id-box {
+  font-family: monospace;
+  font-size: 12px;
+  background: #f0f2f5;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 2px 6px;
+  flex: 1;
+  word-break: break-all;
+}
+.copy-btn {
+  background: #1c82e6;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.result-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.result-name {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}

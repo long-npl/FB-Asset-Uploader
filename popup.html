@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FB Asset Uploader</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <h2>FB Asset Uploader</h2>
+
+    <!-- Tabs -->
+    <div class="tab-bar">
+      <button class="tab-btn active" id="tab-image-btn" onclick="switchTab('image')">🖼 Image</button>
+      <button class="tab-btn" id="tab-video-btn" onclick="switchTab('video')">🎬 Video</button>
+    </div>
+
+    <!-- ── IMAGE TAB ── -->
+    <div id="tab-image">
+      <div class="info-box">
+        <div><span class="label">Business ID</span><span id="business" class="value"></span></div>
+        <div><span class="label">Ad Account</span><span id="account" class="value"></span></div>
+        <div><span class="label">Account Name</span><span id="name" class="value"></span></div>
+        <div><span class="label">Eligible</span><span id="token" class="value"></span></div>
+      </div>
+      <div style="margin:10px 0; display: flex; align-items: center;">
+        <span class="label" style="width: auto; min-width: 110px;">Upload Delay</span>
+        <input type="number" min="0" id="delay" value="1" step="1" class="small-input" style="margin:0 7px;">
+        <span style="color: #888; font-size:13px;">(seconds)</span>
+      </div>
+      <div style="margin:10px 0; padding: 8px; border: 1px solid #e6e6e6; border-radius: 4px; background: #fafafa;">
+        <div style="display:flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;">
+          <strong style="font-size: 12px;">Project Root</strong>
+          <div style="display:flex; gap:6px;">
+            <button id="select-root" class="button" style="width: auto; padding: 6px 10px; margin:0;">Select Root</button>
+          </div>
+        </div>
+        <div id="root-path" style="font-size:11px; color:#333; word-break: break-all; margin-bottom:4px;">Not selected</div>
+        <div id="root-status" style="font-size:11px; color:#d93025;">Project Root is required before upload.</div>
+      </div>
+      <button id="upload" class="button">Select & Upload Image</button>
+      <div id="progressbar" style="display:none;">
+        <span id="progress-txt"></span>
+        <div class="progress-outer">
+          <div id="progress-inner"></div>
+        </div>
+      </div>
+      <div id="log-container">
+        <ul id="log"></ul>
+      </div>
+    </div>
+
+    <!-- ── VIDEO TAB ── -->
+    <div id="tab-video" style="display:none;">
+      <div id="session-status" class="session-status">Đang lấy session...</div>
+
+      <!-- Project Root (dùng chung với Image tab) -->
+      <div style="margin:8px 0; padding: 8px; border: 1px solid #e6e6e6; border-radius: 4px; background: #fafafa;">
+        <div style="display:flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px;">
+          <strong style="font-size: 12px;">Project Root</strong>
+          <button id="video-select-root" class="button" style="width:auto;padding:4px 10px;margin:0;font-size:12px;">Select Root</button>
+        </div>
+        <div id="video-root-path" style="font-size:11px;color:#333;word-break:break-all;margin-bottom:2px;">Not selected</div>
+        <div id="video-root-status" style="font-size:11px;color:#d93025;">Project Root is required before upload.</div>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <div>Kéo thả video vào đây hoặc click để chọn</div>
+        <div style="font-size:11px;color:#888;margin-top:4px;">MP4, MOV, AVI...</div>
+        <input type="file" id="file-input" accept="video/*" multiple style="display:none">
+      </div>
+
+      <div id="file-list"></div>
+
+      <button id="upload-btn" class="button" disabled style="width:100%;margin-top:8px;">Upload video</button>
+
+      <div id="results" style="margin-top:8px;"></div>
+
+      <div style="margin-top:10px;max-height:100px;overflow-y:auto;background:#fafcff;border-radius:5px;border:1px solid #e6e8ef;padding:4px 9px;" id="video-logs"></div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "name": "FB Asset Uploader",
+  "version": "3.2",
+  "manifest_version": 3,
+  "description": "Upload images & videos to Facebook Ad Library",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.business.facebook.com/*",
+    "*://*.rupload.facebook.com/*",
+    "*://graph.facebook.com/*"
+  ],
+  "action": {
+    "default_title": "Open FB Asset Uploader",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.business.facebook.com/*"
+      ],
+      "js": [
+        "content.js"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "vendor/fontawesome/all.min.css",
+        "vendor/fontawesome/webfonts/*"
+      ],
+      "matches": ["*://*.business.facebook.com/*"]
+    }
+  ]
+}

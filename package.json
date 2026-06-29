@@ -1,0 +1,16 @@
+{
+  "name": "fb_adimg_ver3.2",
+  "version": "1.0.0",
+  "description": "Chrome extension để upload ảnh và video lên Facebook Ad Library (business.facebook.com).",
+  "main": "background.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "javascript-obfuscator": "^5.4.3"
+  }
+}
